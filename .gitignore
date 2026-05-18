@@ -29,5 +29,8 @@ Thumbs.db
 # Logs
 *.log
 
+# CodeGraph (generated index)
+.codegraph/
+
 # Config override
 config.yaml

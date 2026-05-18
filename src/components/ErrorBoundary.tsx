@@ -98,7 +98,7 @@ export default class ErrorBoundary extends Component<Props, State> {
 }
 
 // 高阶组件版本，方便使用
-export function withErrorBoundary<P>(
+export function withErrorBoundary<P extends Record<string, unknown>>(
   WrappedComponent: React.ComponentType<P>,
   errorBoundaryProps?: Omit<Props, "children">
 ) {

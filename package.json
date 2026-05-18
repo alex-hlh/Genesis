@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "tauri": "tauri",
     "test": "vitest run",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "build:pack": "powershell -NoProfile -File scripts/build.ps1",
+    "build:release": "powershell -NoProfile -File scripts/build.ps1 -Release"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.0",
