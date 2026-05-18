@@ -1,0 +1,43 @@
+# L2 架构规则 — 架构合规警告
+rules:
+  - id: "A001"
+    description: "模块导出应使用 typed interface，避免 any（TypeScript）或 Box<dyn>（Rust）。"
+    type: "architecture"
+    level: "L2"
+    enforcement: "AUDIT_ONLY"
+
+  - id: "A002"
+    description: "异步操作必须有适当的错误处理（try-catch / Result / ? 操作符），禁止裸 await。"
+    type: "architecture"
+    level: "L2"
+    enforcement: "AUDIT_ONLY"
+
+  - id: "A003"
+    description: "禁止循环依赖。模块 A 引用模块 B 时，B 不得直接或间接引用 A。"
+    type: "architecture"
+    level: "L2"
+    enforcement: "AUDIT_ONLY"
+
+  - id: "A004"
+    description: "禁止使用全局可变状态。优先使用依赖注入或 context 传递。"
+    type: "architecture"
+    level: "L2"
+    enforcement: "AUDIT_ONLY"
+
+  - id: "A005"
+    description: "数据库查询必须使用参数化查询或 ORM，禁止字符串拼接 SQL。"
+    type: "architecture"
+    level: "L2"
+    enforcement: "BLOCK_AND_WARN"
+
+  - id: "A006"
+    description: "API 响应必须使用统一的错误格式（如 { code, message, data }）。"
+    type: "architecture"
+    level: "L2"
+    enforcement: "AUDIT_ONLY"
+
+  - id: "A007"
+    description: "配置项必须通过环境变量或配置文件读取，禁止硬编码。"
+    type: "architecture"
+    level: "L2"
+    enforcement: "AUDIT_ONLY"

@@ -1,0 +1,31 @@
+# 安全规则 — OWASP Top 10 + 通用安全实践
+rules:
+  - id: "SEC001"
+    description: "禁止使用 eval() / exec()/ 或类似动态代码执行函数（任何语言）。"
+    type: "security"
+    level: "L1"
+    enforcement: "BLOCK_AND_WARN"
+
+  - id: "SEC002"
+    description: "密码哈希必须使用 bcrypt/scrypt/argon2，禁止使用 MD5/SHA1。"
+    type: "security"
+    level: "L1"
+    enforcement: "BLOCK_AND_WARN"
+
+  - id: "SEC003"
+    description: "JWT Token 必须验证签名和过期时间。禁止使用 'none' 算法。"
+    type: "security"
+    level: "L1"
+    enforcement: "BLOCK_AND_WARN"
+
+  - id: "SEC004"
+    description: "文件上传必须验证文件类型、大小和扩展名。上传目录必须在 webroot 之外。"
+    type: "security"
+    level: "L2"
+    enforcement: "BLOCK_AND_WARN"
+
+  - id: "SEC005"
+    description: "禁止在 URL 参数或请求体中传递敏感信息（密码、Token、密钥）。"
+    type: "security"
+    level: "L1"
+    enforcement: "BLOCK_AND_WARN"

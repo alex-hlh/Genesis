@@ -1,0 +1,48 @@
+[package]
+name = "genesis"
+version = "0.1.0"
+edition = "2021"
+description = "Genesis - Personal AI Development Operating System"
+autobins = false
+
+[[bin]]
+name = "genesis-core"
+path = "src/main.rs"
+
+[lib]
+name = "genesis"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+tokio = { version = "1", features = ["full"] }
+chrono = { version = "0.4", features = ["serde"] }
+log = "0.4"
+anyhow = "1.0"
+thiserror = "2"
+uuid = { version = "1", features = ["v4"] }
+rusqlite = { version = "0.31", features = ["bundled", "serde_json"] }
+sha2 = "0.10"
+hex = "0.4"
+async-trait = "0.1"
+directories = "5"
+tempfile = "3"
+lru = "0.12"
+regex = "1"
+aes-gcm = "0.10"
+base64 = "0.22"
+rand = "0.9"
+lazy_static = "1.4"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+futures-util = "0.3"
+axum = "0.7"
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+shellexpand = "3.1"
+
+[dev-dependencies]
+wiremock = "0.6"

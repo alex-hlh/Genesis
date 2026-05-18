@@ -1,0 +1,25 @@
+# 测试规则
+rules:
+  - id: "T001"
+    description: "所有新功能代码必须包含单元测试。测试覆盖率不能低于 80%。"
+    type: "test"
+    level: "L2"
+    enforcement: "AUDIT_ONLY"
+
+  - id: "T002"
+    description: "测试用例必须包含 Happy Path 和至少一个 Edge Case / 错误路径。"
+    type: "test"
+    level: "L2"
+    enforcement: "AUDIT_ONLY"
+
+  - id: "T003"
+    description: "禁止跳过失败的测试（如添加 'skip' 属性或注释掉测试）。"
+    type: "test"
+    level: "L2"
+    enforcement: "BLOCK_AND_WARN"
+
+  - id: "T004"
+    description: "集成测试应包含实际的外部依赖（数据库、API）。Mock 中间层而非最外层。"
+    type: "test"
+    level: "L3"
+    enforcement: "AUDIT_ONLY"

@@ -1,0 +1,33 @@
+# Rust / Cargo
+/target/
+**/*.rs.bk
+# Node.js / pnpm
+node_modules/
+dist/
+
+# Tauri
+src-tauri/target/
+src-tauri/gen/schemas/
+src-tauri/.tauri/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+*.local
+
+# Logs
+*.log
+
+# Config override
+config.yaml

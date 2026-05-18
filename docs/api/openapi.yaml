@@ -1,0 +1,245 @@
+openapi: 3.0.3
+info:
+  title: Genesis Core API
+  version: 1.0.0
+  description: |
+    Genesis Core JSON-RPC API
+    
+    ## 认证
+    如果配置了API Key，需要在请求头中添加：
+    ```
+    Authorization: Bearer <your-api-key>
+    ```
+    
+    ## 错误码
+    | 错误码 | 描述 |
+    |--------|------|
+    | -32601 | Method not found |
+    | -32001 | Authentication failed |
+    | -32002 | Invalid request |
+    | -32003 | Internal error |
+
+servers:
+  - url: http://localhost:7788
+    description: Local development server
+
+paths:
+  /rpc:
+    post:
+      summary: JSON-RPC endpoint
+      description: |
+        所有API调用都通过此端点，使用JSON-RPC 2.0协议。
+      operationId: jsonRpc
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JsonRpcRequest'
+            examples:
+              core.ping:
+                summary: Ping
+                value:
+                  jsonrpc: "2.0"
+                  id: 1
+                  method: "core.ping"
+              core.status:
+                summary: Status
+                value:
+                  jsonrpc: "2.0"
+                  id: 1
+                  method: "core.status"
+              connector.list:
+                summary: List connectors
+                value:
+                  jsonrpc: "2.0"
+                  id: 1
+                  method: "connector.list"
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JsonRpcResponse'
+        '401':
+          description: Unauthorized (missing or invalid API key)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JsonRpcErrorResponse'
+        '404':
+          description: Endpoint not found
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: API Key
+      description: API Key for authentication (if configured)
+
+  schemas:
+    JsonRpcRequest:
+      type: object
+      required:
+        - jsonrpc
+        - id
+        - method
+      properties:
+        jsonrpc:
+          type: string
+          description: JSON-RPC version
+          example: "2.0"
+        id:
+          type: integer
+          description: Request ID
+          example: 1
+        method:
+          type: string
+          description: Method name
+          enum:
+            - core.ping
+            - core.status
+            - connector.list
+          example: "core.ping"
+        params:
+          type: object
+          description: Method parameters
+          additionalProperties: true
+
+    JsonRpcResponse:
+      type: object
+      properties:
+        jsonrpc:
+          type: string
+          example: "2.0"
+        id:
+          type: integer
+          example: 1
+        result:
+          type: object
+          description: Method result
+
+    JsonRpcErrorResponse:
+      type: object
+      properties:
+        jsonrpc:
+          type: string
+          example: "2.0"
+        id:
+          type: integer
+          example: 1
+        error:
+          type: object
+          properties:
+            code:
+              type: integer
+              example: -32601
+            message:
+              type: string
+              example: "Method not found"
+
+    # Core Methods
+    CorePingResponse:
+      type: object
+      properties:
+        jsonrpc:
+          type: string
+          example: "2.0"
+        id:
+          type: integer
+          example: 1
+        result:
+          type: string
+          example: "pong"
+
+    CoreStatusResponse:
+      type: object
+      properties:
+        jsonrpc:
+          type: string
+          example: "2.0"
+        id:
+          type: integer
+          example: 1
+        result:
+          type: object
+          properties:
+            version:
+              type: string
+              description: Genesis Core version
+              example: "0.1.0"
+            uptime_secs:
+              type: integer
+              description: Uptime in seconds
+              example: 3600
+            memory_mb:
+              type: integer
+              description: Memory usage in MB
+              example: 128
+
+    ConnectorListResponse:
+      type: object
+      properties:
+        jsonrpc:
+          type: string
+          example: "2.0"
+        id:
+          type: integer
+          example: 1
+        result:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                example: "gitee"
+              name:
+                type: string
+                example: "Gitee"
+              enabled:
+                type: boolean
+                example: true
+
+    # Error Responses
+    AuthenticationError:
+      type: object
+      properties:
+        jsonrpc:
+          type: string
+          example: "2.0"
+        id:
+          type: integer
+          example: 1
+        error:
+          type: object
+          properties:
+            code:
+              type: integer
+              example: -32001
+            message:
+              type: string
+              example: "Authentication failed"
+
+    MethodNotFoundError:
+      type: object
+      properties:
+        jsonrpc:
+          type: string
+          example: "2.0"
+        id:
+          type: integer
+          example: 1
+        error:
+          type: object
+          properties:
+            code:
+              type: integer
+              example: -32601
+            message:
+              type: string
+              example: "Method not found"

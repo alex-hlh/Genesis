@@ -1,0 +1,20 @@
+# Git 规则
+rules:
+  - id: "G001"
+    description: "Commit message 必须遵循 Conventional Commits 格式：<type>(<scope>): <description>"
+    type: "git"
+    level: "L2"
+    enforcement: "AUDIT_ONLY"
+    pattern: "^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\\(.+\\))?: .{1,72}"
+
+  - id: "G002"
+    description: "禁止直接向 main/master 分支推送代码。必须通过 PR/MR 合并。"
+    type: "git"
+    level: "L1"
+    enforcement: "BLOCK_AND_WARN"
+
+  - id: "G003"
+    description: "Commit 不应包含调试文件、二进制文件或依赖目录（node_modules, target, .next）。"
+    type: "git"
+    level: "L2"
+    enforcement: "AUDIT_ONLY"

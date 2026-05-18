@@ -1,0 +1,37 @@
+# 中国合规安全规则
+rules:
+  - id: "CN001"
+    description: "收集用户个人信息（手机号、身份证号、生物数据）前必须有明确同意声明，并提供隐私政策链接。"
+    type: "compliance"
+    level: "L1"
+    enforcement: "BLOCK_AND_WARN"
+
+  - id: "CN002"
+    description: "用户数据存储必须在中国大陆境内服务器。跨境数据传输需用户授权。"
+    type: "compliance"
+    level: "L1"
+    enforcement: "BLOCK_AND_WARN"
+
+  - id: "CN003"
+    description: "手机号存储必须脱敏显示（182****5678）。完整手机号查询需二次验证。"
+    type: "privacy"
+    level: "L2"
+    enforcement: "AUDIT_ONLY"
+
+  - id: "CN004"
+    description: "身份证号存储必须 AES 加密，显示时仅显示前 4 位和后 4 位。"
+    type: "privacy"
+    level: "L2"
+    enforcement: "AUDIT_ONLY"
+
+  - id: "CN005"
+    description: "必须提供用户账号注销功能，注销后 30 天内可恢复，超期必须彻底删除个人数据。"
+    type: "compliance"
+    level: "L1"
+    enforcement: "BLOCK_AND_WARN"
+
+  - id: "CN006"
+    description: "必须遵守《网络安全法》要求：日志保留不少于 6 个月，内容审核需有敏感词过滤。"
+    type: "compliance"
+    level: "L2"
+    enforcement: "AUDIT_ONLY"

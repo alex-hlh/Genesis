@@ -1,0 +1,53 @@
+# Genesis Core — 配置示例
+# 复制此文件为 config.yaml 并填入真实凭证
+
+server:
+  port: 7788
+  api_key: "${GENESIS_API_KEY}"  # 可选，留空则禁用认证
+
+workspace: "~/.genesis"
+
+# ── 连接器配置 ─────────────────────────────────────────────────────────
+connectors:
+  gitee:
+    enabled: true
+    access_token: "${GITEE_TOKEN}"     # 或直接填入: "your_gitee_token"
+  feishu:
+    enabled: false
+    # app_id: "cli_xxx"
+    # app_secret: "your_secret"
+  wework:
+    enabled: false
+    # corpid: "wwxxx"
+    # corpsecret: "your_secret"
+    # agentid: 1000001
+  deepseek:
+    enabled: true
+    api_key: "${DEEPSEEK_API_KEY}"     # 或直接填入: "sk-xxx"
+  qwen:
+    enabled: false
+    api_key: "${QWEN_API_KEY}"
+
+# ── 调度器 ─────────────────────────────────────────────────────────────
+scheduler:
+  autofetch_interval_minutes: 30       # Auto-fetch 间隔
+  subconscious_interval_minutes: 5     # Subconscious tick 间隔
+
+# ── 推理路由 ────────────────────────────────────────────────────────────
+inference:
+  default_model: "hint:chat"           # 默认模型 hint
+  deepseek:
+    enabled: true
+    # api_key 复用 connectors.deepseek.api_key
+  ollama:
+    enabled: true
+    endpoint: "http://localhost:11434"
+
+# ── 事件总线 ────────────────────────────────────────────────────────────
+eventbus:
+  capacity: 1024
+
+# ── 日志 ────────────────────────────────────────────────────────────────
+logging:
+  level: "info,genesis=debug"          # 可选: debug / info / warn / error
+  json: true                           # true = JSON 格式, false = 文本格式

@@ -1,0 +1,37 @@
+# L3 风格规则 — 代码风格建议
+rules:
+  - id: "S001"
+    description: "单个函数不应超过 50 行。超出应拆分为多个小函数。"
+    type: "style"
+    level: "L3"
+    enforcement: "AUDIT_ONLY"
+
+  - id: "S002"
+    description: "公共 API 应有文档注释（RustDoc / JSDoc / Python Docstring）。"
+    type: "style"
+    level: "L3"
+    enforcement: "AUDIT_ONLY"
+
+  - id: "S003"
+    description: "使用统一的导入排序：标准库 → 第三方 → 内部模块。"
+    type: "style"
+    level: "L3"
+    enforcement: "AUDIT_ONLY"
+
+  - id: "S004"
+    description: "禁止遗留注释代码或调试日志（console.log / println! / print）到产品代码。"
+    type: "style"
+    level: "L3"
+    enforcement: "AUDIT_ONLY"
+
+  - id: "S005"
+    description: "命名应自文档化（self-documenting）。变量名长度应 ≥ 3 字符（循环变量 i/j/k 除外）。"
+    type: "style"
+    level: "L3"
+    enforcement: "AUDIT_ONLY"
+
+  - id: "S006"
+    description: "magic number 应定义为命名常量。"
+    type: "style"
+    level: "L3"
+    enforcement: "AUDIT_ONLY"
