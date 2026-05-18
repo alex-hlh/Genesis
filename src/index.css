@@ -3,32 +3,114 @@
 @tailwind utilities;
 
 @layer base {
-  * {
-    @apply border-neutral-200;
+  ::selection {
+    background-color: rgb(79 124 255 / 0.15);
   }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
     @apply bg-neutral-50 text-neutral-900 antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body,
+  body.dark {
+    @apply bg-neutral-950 text-neutral-50;
+  }
+
+  * {
+    @apply border-neutral-200;
+  }
+
+  .dark * {
+    @apply border-neutral-800;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-200 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-400;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-700;
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-600;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary-500/30 ring-offset-2 ring-offset-neutral-50;
+  }
+
+  .dark *:focus-visible {
+    @apply ring-offset-neutral-950;
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200;
   }
   .btn-primary {
-    @apply btn bg-primary-500 text-white hover:bg-primary-600 active:bg-primary-700;
+    @apply btn text-white;
+    background-color: #4F7CFF;
+  }
+  .btn-primary:hover {
+    background-color: #3B66E8;
+  }
+  .btn-primary:active {
+    filter: brightness(0.9);
   }
   .btn-secondary {
-    @apply btn bg-neutral-100 text-neutral-700 hover:bg-neutral-200;
+    @apply btn text-neutral-700 bg-neutral-200/60 hover:bg-neutral-200;
+  }
+  .dark .btn-secondary {
+    @apply text-neutral-300 bg-neutral-800 hover:bg-neutral-700;
   }
   .btn-ghost {
-    @apply btn text-neutral-600 hover:bg-neutral-100;
+    @apply btn text-neutral-500 hover:text-neutral-700 hover:bg-neutral-200/50;
+  }
+  .dark .btn-ghost {
+    @apply text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800;
   }
   .card {
     @apply rounded-xl border bg-white p-4 shadow-subtle;
   }
+  .dark .card {
+    @apply bg-neutral-900 border-neutral-800 shadow-none;
+  }
   .input {
-    @apply w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm placeholder:text-neutral-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20;
+    @apply w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm placeholder:text-neutral-400;
+  }
+  .input:focus {
+    @apply border-primary-500 outline-none;
+    box-shadow: 0 0 0 3px rgb(79 124 255 / 0.12);
+  }
+  .dark .input {
+    @apply bg-neutral-900 border-neutral-700 text-neutral-100 placeholder:text-neutral-500;
+  }
+  .dark .input:focus {
+    @apply border-primary-400;
+    box-shadow: 0 0 0 3px rgb(107 156 255 / 0.12);
+  }
+}
+
+@layer utilities {
+  .glow {
+    box-shadow: 0 0 24px rgb(79 124 255 / 0.12);
   }
 }
